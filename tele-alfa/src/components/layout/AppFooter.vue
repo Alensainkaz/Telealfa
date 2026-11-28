@@ -50,7 +50,6 @@ const link = 'transition-colors duration-150 hover:text-fg'
       <div class="container-x t-small flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
         <p>{{ t('footer.copyright', { year }) }}</p>
         <div class="flex items-center gap-6">
-          <RouterLink :to="lp('/privacy')" :class="link">{{ t('footer.privacy') }}</RouterLink>
           <LanguageSwitcher />
         </div>
       </div>

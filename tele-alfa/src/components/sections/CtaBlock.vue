@@ -2,11 +2,8 @@
 import { useI18n } from 'vue-i18n'
 import AppButton from '../ui/AppButton.vue'
 import { contacts } from '../../content/contacts.js'
-import { useLeadModal } from '../../composables/useLeadModal.js'
 
-defineProps({ service: { type: String, default: '' } })
 const { t } = useI18n()
-const { open } = useLeadModal()
 </script>
 
 <template>
@@ -18,7 +15,7 @@ const { open } = useLeadModal()
           <p class="mt-2 text-muted">{{ t('cta.lead') }}</p>
         </div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
-          <AppButton @click="open(service)">{{ t('actions.lead') }}</AppButton>
+          <AppButton :href="contacts.whatsappHref" target="_blank" rel="noopener">{{ t('actions.lead') }}</AppButton>
           <AppButton variant="secondary" :href="contacts.phoneHref">{{ contacts.phone }}</AppButton>
         </div>
       </div>

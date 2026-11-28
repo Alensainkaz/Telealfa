@@ -4,11 +4,10 @@ import AppButton from '../ui/AppButton.vue'
 import AppImage from '../ui/AppImage.vue'
 import { photo } from '../../content/photos.js'
 import { useLocalePath } from '../../composables/useLocalePath.js'
-import { useLeadModal } from '../../composables/useLeadModal.js'
+import { contacts } from '../../content/contacts.js'
 
 const { t, tm, rt } = useI18n()
 const lp = useLocalePath()
-const { open } = useLeadModal()
 </script>
 
 <template>
@@ -16,7 +15,7 @@ const { open } = useLeadModal()
     <h1 class="t-h1 enter max-w-3xl">{{ t('home.hero.title') }}</h1>
     <p class="t-lead enter mt-4 max-w-2xl text-muted" style="--i: 1">{{ t('home.hero.lead') }}</p>
     <div class="enter mt-7 flex flex-col gap-3 sm:flex-row" style="--i: 2">
-      <AppButton @click="open()">{{ t('actions.lead') }}</AppButton>
+      <AppButton :href="contacts.whatsappHref" target="_blank" rel="noopener">{{ t('actions.lead') }}</AppButton>
       <AppButton variant="secondary" :to="lp('/services')">{{ t('actions.services') }}</AppButton>
     </div>
     <ul class="t-small enter mt-8 flex flex-wrap gap-2" style="--i: 3" :aria-label="t('home.hero.factsLabel')">

@@ -5,7 +5,6 @@ const pages = [
   { path: 'services/:slug', name: 'service', component: () => import('../pages/ServicePage.vue') },
   { path: 'projects', name: 'projects', component: () => import('../pages/ProjectsPage.vue') },
   { path: 'contacts', name: 'contacts', component: () => import('../pages/ContactsPage.vue') },
-  { path: 'privacy', name: 'privacy', component: () => import('../pages/PrivacyPage.vue') },
 ]
 
 export const routes = [

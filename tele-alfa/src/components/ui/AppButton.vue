@@ -29,7 +29,7 @@ const variantClass = computed(
     :to="to"
     :href="href"
     :type="tag === 'button' ? 'button' : undefined"
-    class="group inline-flex items-center justify-center gap-2 rounded-md text-[0.9375rem] font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-70"
+    class="group inline-flex items-center justify-center gap-2 rounded-md whitespace-nowrap text-[0.9375rem] font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-70"
     :class="variantClass"
   >
     <slot />

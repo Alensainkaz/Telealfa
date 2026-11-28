@@ -65,6 +65,6 @@ if (service) {
       </div>
     </section>
 
-    <CtaBlock :service="service.slug" />
+    <CtaBlock />
   </div>
 </template>

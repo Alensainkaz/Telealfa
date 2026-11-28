@@ -10,12 +10,10 @@ import AppButton from '../ui/AppButton.vue'
 import { navItems } from '../../content/navigation.js'
 import { contacts } from '../../content/contacts.js'
 import { stripLocale, useLocalePath } from '../../composables/useLocalePath.js'
-import { useLeadModal } from '../../composables/useLeadModal.js'
 
 const { t } = useI18n()
 const lp = useLocalePath()
 const route = useRoute()
-const { open } = useLeadModal()
 
 const menuOpen = ref(false)
 const basePath = computed(() => stripLocale(route.path))
@@ -34,7 +32,7 @@ const isActive = (path) => basePath.value === path || basePath.value.startsWith(
           <li v-for="item in navItems" :key="item.key">
             <RouterLink
               :to="lp(item.path)"
-              class="flex h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium transition-colors duration-150"
+              class="flex h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150"
               :class="isActive(item.path) ? 'bg-panel-2 text-fg' : 'text-muted hover:text-fg'"
               :aria-current="isActive(item.path) ? 'page' : undefined"
             >
@@ -50,7 +48,7 @@ const isActive = (path) => basePath.value === path || basePath.value.startsWith(
         </a>
         <LanguageSwitcher />
         <div class="hidden lg:block">
-          <AppButton @click="open()">{{ t('actions.lead') }}</AppButton>
+          <AppButton :href="contacts.whatsappHref" target="_blank" rel="noopener">{{ t('actions.lead') }}</AppButton>
         </div>
         <button
           type="button"

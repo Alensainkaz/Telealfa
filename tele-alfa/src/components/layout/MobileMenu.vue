@@ -9,14 +9,12 @@ import AppButton from '../ui/AppButton.vue'
 import { navItems } from '../../content/navigation.js'
 import { contacts } from '../../content/contacts.js'
 import { useLocalePath } from '../../composables/useLocalePath.js'
-import { useLeadModal } from '../../composables/useLeadModal.js'
 
 const props = defineProps({ open: Boolean })
 const emit = defineEmits(['close'])
 const { t } = useI18n()
 const lp = useLocalePath()
 const route = useRoute()
-const { open: openLead } = useLeadModal()
 const dialog = ref()
 
 watch(
@@ -25,10 +23,6 @@ watch(
 )
 watch(() => route.path, () => emit('close'))
 
-function lead() {
-  emit('close')
-  openLead()
-}
 </script>
 
 <template>
@@ -65,7 +59,7 @@ function lead() {
           <Mail class="size-6 text-accent" :stroke-width="1.75" aria-hidden="true" />{{ contacts.email }}
         </a>
         <div class="mt-4 flex items-center justify-between gap-4">
-          <AppButton class="flex-1" @click="lead">{{ t('actions.lead') }}</AppButton>
+          <AppButton class="flex-1" :href="contacts.whatsappHref" target="_blank" rel="noopener">{{ t('actions.lead') }}</AppButton>
           <LanguageSwitcher />
         </div>
       </div>

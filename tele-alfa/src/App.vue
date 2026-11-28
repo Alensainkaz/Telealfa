@@ -4,7 +4,6 @@ import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import AppHeader from './components/layout/AppHeader.vue'
 import AppFooter from './components/layout/AppFooter.vue'
-import LeadModal from './components/ui/LeadModal.vue'
 import WhatsAppFab from './components/ui/WhatsAppFab.vue'
 import { contacts, SITE_URL } from './content/contacts.js'
 
@@ -49,6 +48,5 @@ useHead({
     </RouterView>
   </main>
   <AppFooter />
-  <LeadModal />
   <WhatsAppFab />
 </template>

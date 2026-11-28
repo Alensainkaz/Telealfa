@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n'
 import { Mail, MapPin, MessageCircle, Phone } from '@lucide/vue'
 import PageHero from '../components/sections/PageHero.vue'
 import CtaBlock from '../components/sections/CtaBlock.vue'
-import LeadForm from '../components/ui/LeadForm.vue'
 import { contacts } from '../content/contacts.js'
 import { usePageMeta } from '../composables/usePageMeta.js'
 
@@ -22,8 +21,8 @@ const items = [
     <PageHero :title="t('contacts.title')" :lead="t('contacts.lead')" :crumbs="[{ label: t('nav.contacts') }]" />
 
     <section class="section">
-      <div class="container-x grid gap-8 lg:grid-cols-12">
-        <ul class="panel grid content-start gap-6 p-6 lg:col-span-5">
+      <div class="container-x">
+        <ul class="panel grid max-w-xl content-start gap-6 p-6">
           <li v-for="item in items" :key="item.label" class="flex gap-4">
             <component :is="item.icon" class="mt-1 size-6 shrink-0 text-accent" :stroke-width="1.75" aria-hidden="true" />
             <div>
@@ -44,11 +43,6 @@ const items = [
           </li>
         </ul>
 
-        <div class="panel p-6 sm:p-8 lg:col-span-7">
-          <h2 class="t-h3">{{ t('contacts.formTitle') }}</h2>
-          <p class="t-small mt-1 text-muted">{{ t('form.lead') }}</p>
-          <LeadForm id-prefix="contacts" class="mt-6" />
-        </div>
       </div>
     </section>
 
