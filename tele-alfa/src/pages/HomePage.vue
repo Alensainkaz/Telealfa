@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import HomeHero from '../components/sections/HomeHero.vue'
 import ServicesGrid from '../components/sections/ServicesGrid.vue'
 import StatsBlock from '../components/sections/StatsBlock.vue'
+import PartnersBlock from '../components/sections/PartnersBlock.vue'
 import ApproachTabs from '../components/sections/ApproachTabs.vue'
 import FeaturedService from '../components/sections/FeaturedService.vue'
 import CareersBlock from '../components/sections/CareersBlock.vue'
@@ -12,6 +13,7 @@ import CtaBlock from '../components/sections/CtaBlock.vue'
 import SectionHeading from '../components/ui/SectionHeading.vue'
 import AppButton from '../components/ui/AppButton.vue'
 import AppImage from '../components/ui/AppImage.vue'
+import { photo } from '../content/photos.js'
 import { useLocalePath } from '../composables/useLocalePath.js'
 import { usePageMeta } from '../composables/usePageMeta.js'
 
@@ -44,11 +46,13 @@ usePageMeta(() => ({ title: t('meta.home.title'), description: t('meta.home.desc
           <p class="mt-3 text-muted">{{ t('home.intro.text') }}</p>
           <AppButton variant="ghost" arrow :to="lp('/about')" class="mt-2">{{ t('home.intro.more') }}</AppButton>
         </div>
-        <AppImage v-reveal="'clip'" :label="t('about.history.photo')" ratio="4/3" />
+        <AppImage v-reveal="'clip'" v-bind="photo('bs-roof-sun')" :label="t('about.history.photo')" ratio="4/3" />
       </div>
     </section>
 
     <StatsBlock />
+
+    <PartnersBlock />
 
     <section class="section">
       <div class="container-x">

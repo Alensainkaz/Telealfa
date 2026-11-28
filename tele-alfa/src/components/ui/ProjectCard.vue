@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight, MapPin } from '@lucide/vue'
 import AppImage from './AppImage.vue'
+import { photo } from '../../content/photos.js'
 
 // tile: фото сверху и круглая стрелка (главная, по мотивам Skanska); иначе строка-плашка с миниатюрой
 const props = defineProps({
@@ -18,6 +19,7 @@ const title = computed(() => t(`placeholder.projects.${props.project.id}.title`)
   <article v-if="tile" class="group">
     <div class="overflow-hidden rounded-card">
       <AppImage
+        v-bind="photo(project.photo)"
         :label="t('projects.photo', { title })"
         :ratio="ratio"
         class="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -36,7 +38,7 @@ const title = computed(() => t(`placeholder.projects.${props.project.id}.title`)
   </article>
 
   <article v-else class="panel flex items-center gap-4 p-4 sm:gap-5 sm:p-5">
-    <AppImage :label="t('projects.photo', { title })" ratio="4/3" compact class="w-24 shrink-0 sm:w-32" />
+    <AppImage v-bind="photo(project.photo)" :label="t('projects.photo', { title })" ratio="4/3" compact class="w-24 shrink-0 sm:w-32" />
     <div class="min-w-0">
       <h3 class="t-h3">{{ title }}</h3>
       <p class="chip mt-1.5">{{ t(`services.items.${project.service}.badge`) }}</p>

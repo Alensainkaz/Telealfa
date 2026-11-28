@@ -18,8 +18,9 @@
   --color-error: #b42318;
   --color-whatsapp: #25d366;
 
-  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
-  --font-sans: 'Commissioner Variable', system-ui, sans-serif;
+  --font-display: 'Onest Variable', system-ui, sans-serif;
+  --font-logo: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
 
   --radius-card: 10px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight, ChevronRight } from '@lucide/vue'
 import AppImage from '../ui/AppImage.vue'
+import { photo } from '../../content/photos.js'
 import ServiceIcon from '../ui/ServiceIcon.vue'
 import { services } from '../../content/services.js'
 import { useLocalePath } from '../../composables/useLocalePath.js'
@@ -26,6 +27,7 @@ const list = computed(() => {
       <RouterLink :to="lp(`/services/${s.slug}`)" class="group block">
         <div class="overflow-hidden rounded-card">
           <AppImage
+            v-bind="s.photo ? photo(s.photo) : null"
             :label="t('projects.photo', { title: t(`services.items.${s.slug}.badge`) })"
             ratio="4/3"
             class="transition-transform duration-500 ease-out group-hover:scale-[1.03]"

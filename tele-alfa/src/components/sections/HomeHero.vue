@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import AppButton from '../ui/AppButton.vue'
 import AppImage from '../ui/AppImage.vue'
+import { photo } from '../../content/photos.js'
 import { useLocalePath } from '../../composables/useLocalePath.js'
 import { useLeadModal } from '../../composables/useLeadModal.js'
 
@@ -24,6 +25,6 @@ const { open } = useLeadModal()
       </li>
     </ul>
     <!-- Широкое фото под заголовком, как у Skanska, Turner и McCarthy. TODO(real-data): фото монтажа АМС -->
-    <AppImage :label="t('home.hero.photo')" ratio="" eager class="enter-clip mt-10 aspect-[4/3] md:aspect-[21/9]" />
+    <AppImage v-bind="photo('roof-city')" :label="t('home.hero.photo')" ratio="" eager class="enter-clip mt-10 aspect-[4/3] md:aspect-[21/9]" />
   </section>
 </template>

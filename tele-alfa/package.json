@@ -10,7 +10,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@fontsource-variable/commissioner": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
     "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.0",
     "@lucide/vue": "^1.83.0",
     "@unhead/vue": "^2.1.19",

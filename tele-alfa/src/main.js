@@ -1,6 +1,6 @@
 import { ViteSSG } from 'vite-ssg'
 import '@fontsource-variable/sofia-sans-extra-condensed'
-import '@fontsource-variable/commissioner'
+import '@fontsource-variable/onest'
 import './style.css'
 import App from './App.vue'
 import { routes } from './router/routes.js'

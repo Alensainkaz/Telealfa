@@ -1,8 +1,7 @@
 <script setup>
 import { Image as ImageIcon } from '@lucide/vue'
 
-// Все изображения сайта идут через этот компонент. Пока нет src — рисуется плейсхолдер с подписью.
-// TODO(real-data): передать src/width/height, когда появятся фото (WebP/AVIF)
+// Все изображения сайта идут через этот компонент; фото берутся из content/photos.js. Без src — плейсхолдер с подписью.
 defineProps({
   label: { type: String, required: true },
   ratio: { type: String, default: '4/3' },

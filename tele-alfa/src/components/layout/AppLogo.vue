@@ -18,7 +18,7 @@ const { t } = useI18n()
         <path d="M27.5 30h9M24 41h16M27.5 30 40 41M36.5 30 24 41M24 41l20 13M40 41 20 54" stroke-width="2" />
       </g>
     </svg>
-    <span class="flex flex-col font-display leading-none">
+    <span class="flex flex-col font-logo leading-none">
       <span class="text-[1.375rem] font-extrabold tracking-wide text-fg">{{ t('brand.line1') }}</span>
       <span class="mt-1 font-sans text-[0.625rem] font-semibold tracking-[0.3em] text-accent">{{ t('brand.line2') }}</span>
       <span v-if="tagline" class="t-small mt-3 font-sans text-muted">{{ t('brand.tagline') }}</span>

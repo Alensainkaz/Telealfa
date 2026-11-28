@@ -2,6 +2,9 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppImage from '../ui/AppImage.vue'
+import { photo } from '../../content/photos.js'
+
+const tabPhotos = ['rrl-roof-city', 'facade-sector', 'mast-fog', 'roof-mast-trees']
 
 // Вкладки «Как мы работаем» (по мотивам блока «Our Culture» у Turner): список слева, содержимое справа
 const { t, tm, rt } = useI18n()
@@ -72,7 +75,7 @@ function onKey(e, i) {
           <h3 class="t-h2">{{ rt(item.title) }}</h3>
           <p class="mt-3 text-muted">{{ rt(item.text) }}</p>
         </div>
-        <AppImage :label="t('projects.photo', { title: rt(item.title) })" ratio="4/3" />
+        <AppImage v-bind="photo(tabPhotos[i])" :label="t('projects.photo', { title: rt(item.title) })" ratio="4/3" />
       </div>
     </template>
   </div>
