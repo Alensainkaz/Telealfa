@@ -1,7 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
 import { Menu } from '@lucide/vue'
 import AppLogo from './AppLogo.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
@@ -9,15 +8,12 @@ import MobileMenu from './MobileMenu.vue'
 import AppButton from '../ui/AppButton.vue'
 import { navItems } from '../../content/navigation.js'
 import { contacts } from '../../content/contacts.js'
-import { stripLocale, useLocalePath } from '../../composables/useLocalePath.js'
+import { useLocalePath } from '../../composables/useLocalePath.js'
 
 const { t } = useI18n()
 const lp = useLocalePath()
-const route = useRoute()
 
 const menuOpen = ref(false)
-const basePath = computed(() => stripLocale(route.path))
-const isActive = (path) => basePath.value === path || basePath.value.startsWith(`${path}/`)
 </script>
 
 <template>
@@ -31,10 +27,8 @@ const isActive = (path) => basePath.value === path || basePath.value.startsWith(
         <ul class="flex items-center gap-1">
           <li v-for="item in navItems" :key="item.key">
             <RouterLink
-              :to="lp(item.path)"
-              class="flex h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150"
-              :class="isActive(item.path) ? 'bg-panel-2 text-fg' : 'text-muted hover:text-fg'"
-              :aria-current="isActive(item.path) ? 'page' : undefined"
+              :to="lp('/') + item.hash"
+              class="flex h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:text-fg"
             >
               {{ t(`nav.${item.key}`) }}
             </RouterLink>

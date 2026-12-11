@@ -64,7 +64,7 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1080px] px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
   }
   .section {
     @apply py-12 md:py-16;
@@ -73,24 +73,25 @@
     @apply rounded-card border border-line bg-panel;
   }
   .t-h1 {
-    @apply font-display font-extrabold;
+    @apply font-display font-semibold;
     font-size: clamp(2.5rem, 2rem + 2.4vw, 3.75rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .t-h2 {
-    @apply font-display font-extrabold;
+    @apply font-display font-semibold;
     font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
-    line-height: 1.05;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
   .t-h3 {
     @apply font-semibold;
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     line-height: 1.35;
   }
   .t-lead {
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     line-height: 1.6;
   }
   .t-small {

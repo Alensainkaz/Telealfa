@@ -3,7 +3,6 @@ import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
-import { serviceSlugs } from './src/content/services.js'
 import { SITE_URL } from './src/content/contacts.js'
 
 let renderedPaths = []
@@ -23,9 +22,7 @@ export default defineConfig({
     formatting: 'minify',
     beastiesOptions: false,
     includedRoutes(paths) {
-      renderedPaths = paths
-        .flatMap((p) => (p.includes(':slug') ? serviceSlugs.map((s) => p.replace(':slug', s)) : [p]))
-        .filter((p) => !p.includes(':'))
+      renderedPaths = paths.filter((p) => !p.includes(':'))
       return [...renderedPaths, '/404']
     },
     onFinished() {

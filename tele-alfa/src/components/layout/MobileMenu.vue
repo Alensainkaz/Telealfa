@@ -21,7 +21,7 @@ watch(
   () => props.open,
   (o) => (o ? dialog.value.showModal() : dialog.value.close()),
 )
-watch(() => route.path, () => emit('close'))
+watch(() => route.fullPath, () => emit('close'))
 
 </script>
 
@@ -43,7 +43,7 @@ watch(() => route.path, () => emit('close'))
       <nav class="mt-10" :aria-label="t('nav.main')">
         <ul class="grid gap-5">
           <li v-for="(item, i) in navItems" :key="item.key" class="menu-item" :style="{ '--i': i }">
-            <RouterLink :to="lp(item.path)" class="t-h2 hover:text-accent">{{ t(`nav.${item.key}`) }}</RouterLink>
+            <RouterLink :to="lp('/') + item.hash" class="t-h2 hover:text-accent" @click="emit('close')">{{ t(`nav.${item.key}`) }}</RouterLink>
           </li>
         </ul>
       </nav>

@@ -15,8 +15,6 @@ const link = 'transition-colors duration-150 hover:text-fg'
 
 <template>
   <footer class="mt-8 border-t border-line text-muted" data-hide-fab>
-    <!-- Крупная фраза над футером, как у Skanska -->
-    <div class="container-x pt-12 md:pt-16"><p class="t-h1 max-w-4xl text-fg">{{ t('footer.statement') }}</p></div>
     <div class="container-x grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <RouterLink :to="lp('/')" :aria-label="t('brand.home')" class="inline-block"><AppLogo tagline /></RouterLink>
@@ -25,7 +23,7 @@ const link = 'transition-colors duration-150 hover:text-fg'
         <h2 id="footer-nav" class="t-label text-dim">{{ t('footer.nav') }}</h2>
         <ul class="t-small mt-4 grid gap-2.5">
           <li v-for="item in navItems" :key="item.key">
-            <RouterLink :to="lp(item.path)" :class="link">{{ t(`nav.${item.key}`) }}</RouterLink>
+            <RouterLink :to="lp('/') + item.hash" :class="link">{{ t(`nav.${item.key}`) }}</RouterLink>
           </li>
         </ul>
       </nav>
@@ -33,7 +31,7 @@ const link = 'transition-colors duration-150 hover:text-fg'
         <h2 id="footer-services" class="t-label text-dim">{{ t('footer.services') }}</h2>
         <ul class="t-small mt-4 grid gap-2.5">
           <li v-for="s in services" :key="s.slug">
-            <RouterLink :to="lp(`/services/${s.slug}`)" :class="link">{{ t(`services.items.${s.slug}.badge`) }}</RouterLink>
+            <RouterLink :to="lp('/') + '#services'" :class="link">{{ t(`services.items.${s.slug}.badge`) }}</RouterLink>
           </li>
         </ul>
       </nav>

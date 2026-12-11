@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import AppImage from '../ui/AppImage.vue'
 import { photo } from '../../content/photos.js'
 
-const tabPhotos = ['rrl-roof-city', 'facade-sector', 'mast-fog', 'roof-mast-trees']
+const tabPhotos = ['roof-pole-city', 'tower-container', 'cabinet-open', 'trench-worker']
 
 // Вкладки «Как мы работаем» (по мотивам блока «Our Culture» у Turner): список слева, содержимое справа
 const { t, tm, rt } = useI18n()

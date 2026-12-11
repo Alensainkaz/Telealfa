@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/kz/services/:slug*", "destination": "/kz#services", "permanent": true },
+    { "source": "/kz/:page(about|projects|contacts)", "destination": "/kz#:page", "permanent": true },
+    { "source": "/services/:slug*", "destination": "/#services", "permanent": true },
+    { "source": "/:page(about|projects|contacts)", "destination": "/#:page", "permanent": true }
+  ]
 }

@@ -1,6 +1,7 @@
+// Сайт одностраничный: пункты меню — якоря секций главной
 export const navItems = [
-  { key: 'services', path: '/services' },
-  { key: 'projects', path: '/projects' },
-  { key: 'about', path: '/about' },
-  { key: 'contacts', path: '/contacts' },
+  { key: 'services', hash: '#services' },
+  { key: 'about', hash: '#about' },
+  { key: 'projects', hash: '#projects' },
+  { key: 'contacts', hash: '#contacts' },
 ]
