@@ -14,7 +14,7 @@ const link = 'transition-colors duration-150 hover:text-fg'
 </script>
 
 <template>
-  <footer class="mt-8 border-t border-line text-muted" data-hide-fab>
+  <footer id="contacts" class="mt-8 border-t border-line text-muted" data-hide-fab>
     <div class="container-x grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <RouterLink :to="lp('/')" :aria-label="t('brand.home')" class="inline-block"><AppLogo tagline /></RouterLink>
