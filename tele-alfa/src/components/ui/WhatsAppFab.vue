@@ -35,7 +35,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     :aria-label="t('actions.writeWhatsapp')"
     :tabindex="visible ? undefined : -1"
     :aria-hidden="visible ? undefined : 'true'"
-    class="fixed right-4 bottom-4 z-30 flex size-14 items-center justify-center rounded-full bg-whatsapp text-fg shadow-lg transition duration-300 ease-out lg:hidden"
+    class="fixed right-4 bottom-4 z-30 flex size-14 items-center justify-center rounded-full bg-whatsapp text-ink shadow-lg transition duration-300 ease-out lg:hidden"
     :class="visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'"
   >
     <MessageCircle class="size-7" :stroke-width="1.75" aria-hidden="true" />

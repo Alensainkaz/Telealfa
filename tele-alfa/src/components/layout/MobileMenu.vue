@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import { Mail, MessageCircle, Phone, X } from '@lucide/vue'
 import AppLogo from './AppLogo.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import ThemeToggle from './ThemeToggle.vue'
 import AppButton from '../ui/AppButton.vue'
 import { navItems } from '../../content/navigation.js'
 import { contacts } from '../../content/contacts.js'
@@ -30,6 +31,7 @@ watch(() => route.fullPath, () => emit('close'))
     <div class="container-x flex min-h-full flex-col pb-8">
       <div class="flex h-16 items-center justify-between">
         <RouterLink :to="lp('/')" :aria-label="t('brand.home')"><AppLogo /></RouterLink>
+        <ThemeToggle class="ml-auto" />
         <button
           type="button"
           class="-mr-2 flex size-11 items-center justify-center text-fg"

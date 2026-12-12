@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { Menu } from '@lucide/vue'
 import AppLogo from './AppLogo.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import ThemeToggle from './ThemeToggle.vue'
 import MobileMenu from './MobileMenu.vue'
 import AppButton from '../ui/AppButton.vue'
 import { navItems } from '../../content/navigation.js'
@@ -28,7 +29,7 @@ const menuOpen = ref(false)
           <li v-for="item in navItems" :key="item.key">
             <RouterLink
               :to="lp('/') + item.hash"
-              class="flex h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:text-fg"
+              class="flex h-10 items-center rounded-md px-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:text-fg xl:px-3"
             >
               {{ t(`nav.${item.key}`) }}
             </RouterLink>
@@ -36,10 +37,11 @@ const menuOpen = ref(false)
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-2 sm:gap-4">
+      <div class="ml-auto flex items-center gap-2 xl:gap-4">
         <a :href="contacts.phoneHref" class="hidden text-[0.9375rem] font-semibold whitespace-nowrap text-fg hover:text-accent xl:block">
           {{ contacts.phone }}
         </a>
+        <div class="hidden sm:block"><ThemeToggle /></div>
         <LanguageSwitcher />
         <div class="hidden lg:block">
           <AppButton :href="contacts.whatsappHref" target="_blank" rel="noopener">{{ t('actions.lead') }}</AppButton>

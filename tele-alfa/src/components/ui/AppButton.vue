@@ -18,7 +18,7 @@ const variantClass = computed(
       primary: 'h-11 px-5 bg-accent text-bg hover:bg-accent-600',
       secondary: 'h-11 px-5 border border-line text-fg hover:bg-panel-2',
       ghost: 'min-h-11 text-accent hover:underline',
-      whatsapp: 'h-11 px-5 bg-whatsapp text-fg hover:brightness-95',
+      whatsapp: 'h-11 px-5 bg-whatsapp text-ink hover:brightness-95',
     })[props.variant],
 )
 </script>

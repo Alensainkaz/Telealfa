@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <!-- До первой отрисовки, чтобы тёмная тема не мигала светлой: выбор посетителя, иначе настройка системы -->
+    <script>
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141618' : '#f4f2ec'
+      }
+      var savedTheme
+      try { savedTheme = localStorage.getItem('theme') } catch (e) {}
+      applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+    </script>
   </head>
   <body>
     <div id="app"></div>

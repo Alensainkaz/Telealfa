@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -17,6 +19,8 @@
   --color-success: #1e7b47;
   --color-error: #b42318;
   --color-whatsapp: #25d366;
+  /* Текст на зелёном WhatsApp: одинаковый в обеих темах */
+  --color-ink: #16181b;
 
   --font-display: 'Onest Variable', system-ui, sans-serif;
   --font-logo: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
@@ -25,6 +29,23 @@
   --radius-card: 10px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Тёмная тема: те же токены на графите. Красный светлее, чтобы проходил AA и текстом, и фоном кнопки */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #141618;
+  --color-panel: #1d2023;
+  --color-panel-2: #2a2e32;
+  --color-line: #34383d;
+  --color-fg: #f1eee7;
+  --color-muted: #b9b6ae;
+  --color-dim: #9a9890;
+  --color-placeholder: #2a2e32;
+  --color-accent: #f5574a;
+  --color-accent-600: #ff7d70;
+  --color-success: #5cc98a;
+  --color-error: #ff8a7d;
 }
 
 @layer base {
